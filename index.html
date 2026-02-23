@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Systems Development Portfolio</title>
+    <!-- Google Sans Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Fallback: Product Sans alternative -->
+    <link href="https://fonts.googleapis.com/css2?family=Product+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-size: 16px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-bottom: 4px solid #2a5298;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+            color: #1e3c72;
+        }
+        header .position {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: #0077b5;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .linkedin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,119,181,0.4);
+        }
+        
+        .categories {
+            display: grid;
+            gap: 30px;
+        }
+        .category {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+        }
+        .category h2 {
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .project {
+            background: #ffffff;
+            border-left: 4px solid #2a5298;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .project-screenshot {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+        }
+        .project:last-child {
+            margin-bottom: 0;
+        }
+        .project h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .project p {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+        .project p strong {
+            font-weight: 700;
+            color: #444;
+        }
+        .project ul {
+            margin-left: 20px;
+            color: #666;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+        .tech-stack {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 0.85rem;
+        }
+        .tech-stack strong {
+            color: #1e3c72;
+            font-weight: 700;
+        }
+        .libraries {
+            background: #fff3cd;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 5px 0;
+            font-size: 0.8rem;
+            border-left: 3px solid #ffc107;
+        }
+        .libraries strong {
+            color: #856404;
+            font-weight: 700;
+        }
+        .libraries code {
+            background: #ffeeba;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+        }
+        .tag {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+        .tag.python { background: #3776ab; }
+        .tag.sql { background: #cc2927; }
+        .tag.javascript { background: #f7df1e; color: #333; }
+        .tag.blueprism { background: #0073cf; }
+        .tag.vscode { background: #cc5f00; }
+        .tag.sharepoint { background: #038387; }
+        .tag.selenium { background: #43b02a; }
+        .tag.monday { background: #ff3d57; }
+        .tag.visualstudio { background: #5c2d91; }
+        .tag.rpaintegration { background: #bd3970; }
+        .impact {
+            color: #28a745 !important;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .screenshot-placeholder {
+            background: #e9ecef;
+            border: 2px dashed #adb5bd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            margin-top: 10px;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+        .tech-summary {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+        }
+        .tech-summary h2 {
+            color: #1e3c72;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .tech-summary table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .tech-summary th, .tech-summary td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 0.9rem;
+        }
+        .tech-summary th {
+            background: #2a5298;
+            color: white;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .tech-summary td strong {
+            font-weight: 700;
+        }
+        .tech-summary tr:hover {
+            background: #e9ecef;
+        }
+        footer {
+            text-align: center;
+            color: #666;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Header: Name, Position, LinkedIn (NO PHOTO) -->
+        <header>
+            <h1>Julie Anne Basconcillo</h1>
+            <p class="position">Senior Data Engineer | Automation & Project Management</p>
+            <a href="https://www.linkedin.com/in/juliebasconcillo" target="_blank" class="linkedin-btn">
+                LinkedIn Profile
+            </a>
+        </header>
+
+        <div class="categories">
+            <!-- Full RPA Workflows -->
+            <div class="category">
+                <h2>Full RPA Workflows</h2>
+                
+                <div class="project">
+                    <h3>Disclosures Processing Engine</h3>
+                    <p><strong>Description:</strong> Complete RPA workflow for mailbox processing</p>
+                    <p><strong>Purpose:</strong> End-to-end unattended automation of disclosure document handling</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Python, Visual Studio Code, Blue Prism, SQL Server Standard, SharePoint API
+                    </div>
+                    <div class="libraries">
+                        <strong>Libraries:</strong> <code>selenium</code> <code>pyodbc</code> <code>pandas</code>
+                    </div>
+                    
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Automated mailbox monitoring and email categorization</li>
+                        <li>Intelligent parsing of attachments, embedded data, and portal links</li>
+                        <li>Secure file decryption with password database integration</li>
+                        <li>Document standardization and format conversion</li>
+                        <li>Cross-referencing with internal validation systems</li>
+                        <li>Automated file routing with comprehensive error handling</li>
+                    </ul>
+                    
+                    <p class="impact">Faster turnaround, audit trail, reduced manual effort</p>
+                    <span class="tag python">Python</span>
+                    <span class="tag vscode">VS Code</span>
+                    <span class="tag blueprism">Blue Prism</span>
+                    <span class="tag sql">SQL Server</span>
+                    <span class="tag sharepoint">SharePoint API</span>
+                </div>
+            </div>  
+
+            <!-- Tool Integrations -->
+            <div class="category">
+                <h2>Tool Integrations (RPA)</h2>
+                
+                <div class="project">
+                    <h3>Automated File Transfer Tool</h3>
+                    <p><strong>Description:</strong> Tool integrated into an internal team's RPA workflow</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Python, Visual Studio Code
+                    </div>
+                    <div class="libraries">
+                        <strong>Libraries:</strong> <code>pyodbc</code> <code>office365-python-sdk</code> <code>requests</code> <code>ttkbootstrap</code>
+                    </div>
+                    
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Automated file scanning and queue management</li>
+                        <li>Dynamic folder structure generation</li>
+                        <li>Real-time transfer progress monitoring</li>
+                        <li>Comprehensive error handling with retry logic</li>
+                        <li>Statistics dashboard for transfer metrics</li>
+                    </ul>
+
+                    <p class="impact">Streamlined transfer operations, reduced manual intervention</p>
+                    <span class="tag python">Python</span>
+                    <span class="tag vscode">VS Code</span>
+                    <span class="tag rpaintegration">RPA Integration</span>
+                    <img src="images/file-transfer.png" alt="File Transfer Screenshot" class="project-screenshot">
+                </div>
+
+                <div class="project">
+                    <h3>PDF Converter Tool</h3>
+                    <p><strong>Description:</strong> Tool integrated into an internal team's RPA workflow</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Python, Visual Studio Code
+                    </div>
+                    <div class="libraries">
+                        <strong>Libraries:</strong> <code>pdfplumber</code> <code>PyPDF2</code> <code>tabula</code> <code>pandas</code> <code>ttkbootstrap</code> 
+                    </div>
+                    
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Multi-method PDF extraction (tables and text)</li>
+                        <li>Auto-detection for bank-specific PDF handling</li>
+                        <li>Batch processing for multiple files/folders</li>
+                        <li>Bank list management with Excel/CSV import</li>
+                        <li>Duplicate file detection</li>
+                    </ul>
+                    
+                    <p class="impact">Streamlined document conversion, reduced manual effort</p>
+                    <span class="tag python">Python</span>
+                    <span class="tag vscode">VS Code</span>
+                    <span class="tag rpaintegration">RPA Integration</span>
+                    <span class="tag">PDF Processing</span>
+                    <img src="images/pdf-converter.png" alt="PDF Converter Screenshot" class="project-screenshot">
+                </div>
+            </div>
+
+            <!-- Application Migrations -->
+            <div class="category">
+                <h2>Application Migrations</h2>
+                
+                <div class="project">
+                    <h3>Document Indexing & Conversion Pipeline</h3>
+                    <p><strong>Description:</strong> Automated file processing system migrated from PowerAutomate/PowerShell to Python</p>
+                    <p><strong>Migration Path:</strong> PowerAutomate + PowerShell → Python</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Python, Visual Studio Code
+                    </div>
+                    <div class="libraries">
+                        <strong>Libraries:</strong> <code>pandas</code> <code>pdfplumber</code> <code>pikepdf</code> <code>pywin32</code>
+                    </div>
+                    <p><strong>Key Features:</strong></p>
+                    <ul>
+                        <li>Automated folder scanning with date filtering (5-year cutoff)</li>
+                        <li>Centralized file indexing with filename and date tracking</li>
+                        <li>Multi-format to PDF conversion</li>
+                        <li>Batch processing across multiple clients</li>
+                        <li>Improved maintainability over legacy PowerAutomate solution</li>
+                    </ul>
+                    
+                    <p class="impact">Improved maintainability, centralized tracking, consistent document format</p>
+                    <span class="tag python">Python</span>
+                    <span class="tag vscode">VS Code</span>
+                    <span class="tag">Migration</span>
+                    <span class="tag">Document Processing</span>
+                    <img src="images/rori.png" alt="rori Screenshot" class="project-screenshot">
+                    <img src="images/rori1.png" alt="rori Screenshot" class="project-screenshot">
+                    <img src="images/rori2.png" alt="rori Screenshot" class="project-screenshot">
+                </div>
+
+                <div class="project">
+                    <h3>Standalone Tools Revamp</h3>
+                    <p><strong>Description:</strong> Modernization of 4 legacy tools</p>
+                    <p><strong>Migration Path:</strong> VB.net → Python</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Python, Visual Studio Code, Visual Studio
+                    </div>
+                    <div class="libraries">
+                        <strong>Libraries:</strong> <code>ttkbootstrap</code> <code>pandas</code> <code>selenium</code> <code>PyPDF2</code> <code>office365-python-sdk</code>
+                    </div>
+                    <p class="impact">Better support, cross-platform compatibility, easier updates</p>
+                    <span class="tag python">Python</span>
+                    <span class="tag vscode">VS Code</span>
+                    <span class="tag visualstudio">Visual Studio</span>
+                    <span class="tag">Modernization</span>
+                    <img src="images/coents.png" alt="rori Screenshot" class="project-screenshot">
+                    <img src="images/file transfer.png" alt="rori Screenshot" class="project-screenshot">
+                    <img src="images/monitoring log.png" alt="rori Screenshot" class="project-screenshot">
+                    <img src="images/masdb.png" alt="rori Screenshot" class="project-screenshot">
+                    <img src="images/masdb1.png" alt="rori Screenshot" class="project-screenshot">
+                </div>
+            </div>
+
+            <!-- Database Migration -->
+            <div class="category">
+                <h2>Database Migration</h2>
+                
+                <div class="project">
+                    <h3>MS Access to SQL Database</h3>
+                    <p><strong>Description:</strong> Enterprise database migration project</p>
+                    <p><strong>Migration Path:</strong> MS Access → SQL Server</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Microsoft SQL Server Migration Assistant (SSMA), SQL Server Management Studio (SSMS), SQL Server Standard
+                    </div>
+                    <p class="impact">Improved performance, data integrity, concurrent access support</p>
+                    <span class="tag sql">SQL Server</span>
+                    <span class="tag">SSMS</span>
+                    <span class="tag">Database</span>
+                    <!-- <div class="screenshot-placeholder">📷 Screenshot placeholder - Insert image here</div> -->
+                </div>
+            </div>
+
+            <!-- Add-in Development -->
+            <div class="category">
+                <h2>Add-in Development</h2>
+                
+                <div class="project">
+                    <h3>Outlook Extension</h3>
+                    <p><strong>Description:</strong> Replacement of legacy Outlook macros with modern add-in</p>
+                    <p><strong>Purpose:</strong> Enhanced security and maintainability</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> JavaScript (Office Add-ins / Office.js), Visual Studio Code, Selenium
+                    </div>
+                    <p class="impact">Better security, improved user experience, easier maintenance</p>
+                    <span class="tag javascript">JavaScript</span>
+                    <span class="tag">Office.js</span>
+                    <span class="tag vscode">VS Code</span>
+                    <span class="tag selenium">Selenium</span>
+                    <span class="tag">Add-in</span>
+                    <!--  <div class="screenshot-placeholder">📷 Screenshot placeholder - Insert image here</div> -->
+                </div>
+            </div>
+
+            <!-- Integrations -->
+            <div class="category">
+                <h2>Third-Party Integrations</h2>
+                
+                <div class="project">
+                    <h3>Monday.com Integration</h3>
+                    <p><strong>Description:</strong> Real-time event-driven automation using webhooks</p>
+                    <p><strong>Purpose:</strong> Automated notifications and workflow triggers</p>
+                    <div class="tech-stack">
+                        <strong>Tech Stack:</strong> Monday.com Webhooks
+                    </div>
+                    <p class="impact">Real-time updates, automated task management, improved team coordination</p>
+                    <span class="tag monday">Monday.com</span>
+                    <span class="tag">Webhooks</span>
+                    <span class="tag">Integration</span>
+                    <!--  <div class="screenshot-placeholder">📷 Screenshot placeholder - Insert image here</div> -->
+                </div>
+            </div>
+
+            <!-- Tech Stack Summary -->
+            <div class="tech-summary">
+                <h2>Tech Stack Summary</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Projects Using It</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Python</strong></td>
+                            <td>Disclosures Processing Engine, File Transfer Tool, PDF Converter Tool, Document Indexing Pipeline, Standalone Tools</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Key Libraries</strong></td>
+                            <td>pandas, selenium, pyodbc, pdfplumber, PyPDF2, office365-python-sdk, ttkbootstrap</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Blue Prism</strong></td>
+                            <td>Disclosures Processing Engine</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SQL Server / SSMS</strong></td>
+                            <td>Disclosures Processing Engine, Database Migration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visual Studio Code</strong></td>
+                            <td>Disclosures Processing Engine, File Transfer Tool, PDF Converter Tool, Document Indexing Pipeline, Standalone Tools, Outlook Extension</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Visual Studio</strong></td>
+                            <td>Standalone Tools (legacy), Database Migration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript (Office.js)</strong></td>
+                            <td>Outlook Extension</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SharePoint API</strong></td>
+                            <td>Disclosures Processing Engine</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Selenium</strong></td>
+                            <td>Disclosures Processing Engine, Outlook Extension, Standalone Tools</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monday.com Webhooks</strong></td>
+                            <td>Monday.com Integration</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer>
+            <p> </p>
+        </footer>
+    </div>
+</body>
+</html>
